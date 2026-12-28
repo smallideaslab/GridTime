@@ -32,6 +32,9 @@
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
@@ -65,10 +68,12 @@
     .nav-links a { color: var(--muted); }
     .nav-links a:hover { color: var(--accent); text-decoration: none; }
 
-    .container {
+    main {
+      flex: 1;
       max-width: 800px;
+      width: 100%;
       margin: 0 auto;
-      padding: 2.5rem 1.5rem 3rem;
+      padding: 3rem 1.5rem;
     }
 
     .hero {
@@ -95,7 +100,7 @@
     }
     .hero p {
       max-width: 580px;
-      margin: 0 auto 1.5rem;
+      margin: 0 auto 1.75rem;
       font-size: 1.08rem;
       color: var(--muted);
     }
@@ -124,11 +129,32 @@
       border: 1px solid var(--border);
     }
 
+    .sports-list {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 2rem;
+    }
+    .sport-pill {
+      padding: 0.25rem 0.7rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      background: var(--card);
+    }
+    .sport-pill.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 1rem;
-      margin: 1rem 0 2.5rem;
+      margin-top: 1.5rem;
     }
     .feature {
       background: var(--card);
@@ -146,54 +172,16 @@
       color: var(--muted);
     }
 
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 2rem;
-      margin-top: 2rem;
-    }
-    .card h2.section-title {
-      margin-top: 0;
-      font-size: 1.5rem;
-      letter-spacing: -0.02em;
-    }
-    .card h3 {
-      font-size: 1.1rem;
-      margin-top: 1.5rem;
-      margin-bottom: 0.4rem;
-      border-left: 3px solid var(--accent);
-      padding-left: 0.6rem;
-    }
-    .card p { color: var(--muted); margin-top: 0.4rem; }
-    .meta {
-      font-size: 0.88rem;
+    .disclaimer {
+      margin-top: 2.5rem;
+      text-align: center;
+      font-size: 0.82rem;
       color: var(--muted);
-      margin-bottom: 1.25rem;
-      padding-bottom: 1rem;
-      border-bottom: 1px solid var(--border);
-    }
-    .sports-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-top: 0.75rem;
-    }
-    .sport-pill {
-      padding: 0.25rem 0.7rem;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-    .sport-pill.active {
-      border-color: var(--accent);
-      color: var(--accent);
-      font-weight: 600;
     }
 
     footer {
       max-width: 800px;
+      width: 100%;
       margin: 0 auto;
       padding: 1.5rem;
       border-top: 1px solid var(--border);
@@ -202,23 +190,27 @@
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 0.5rem;
+      gap: 0.75rem;
+    }
+    .footer-links {
+      display: flex;
+      gap: 1.25rem;
     }
   </style>
 </head>
 <body>
   <header>
     <div class="nav">
-      <a class="brand" href="#">Grid<span>Time</span></a>
+      <a class="brand" href="index.html">Grid<span>Time</span></a>
       <nav class="nav-links">
         <a href="#features">Features</a>
-        <a href="#privacy">Privacy</a>
-        <a href="#contact">Contact</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="mailto:smallideaslab@proton.me">Contact</a>
       </nav>
     </div>
   </header>
 
-  <main class="container">
+  <main>
     <section class="hero">
       <div class="badge">Android Widget · v0.1.0</div>
       <h1>Never miss a race session.</h1>
@@ -227,9 +219,9 @@
       </p>
       <div class="cta-row">
         <a class="btn btn-primary" href="#features">See features</a>
-        <a class="btn btn-secondary" href="#privacy">Privacy Policy</a>
+        <a class="btn btn-secondary" href="privacy.html">Privacy Policy</a>
       </div>
-      <div class="sports-list" style="justify-content: center; margin-top: 1.5rem;">
+      <div class="sports-list">
         <span class="sport-pill active">MotoGP</span>
         <span class="sport-pill">Formula 1 (planned)</span>
         <span class="sport-pill">WorldSBK (planned)</span>
@@ -253,74 +245,17 @@
       </div>
     </section>
 
-    <section id="privacy" class="card">
-      <h2 class="section-title">Privacy Policy</h2>
-      <div class="meta">
-        <strong>Developer:</strong> Small Ideas Lab ·
-        <strong>Package:</strong> <code>nl.gridtime.app</code> ·
-        <strong>Last updated:</strong> December 28, 2026
-      </div>
-
-      <p>
-        This privacy policy explains how <strong>GridTime</strong> (“the app”) handles information when you install and use it on your Android device. GridTime is built by <strong>Small Ideas Lab</strong> with a privacy-first approach and collects no personal data.
-      </p>
-
-      <h3>1. Information We Collect</h3>
-      <p>
-        GridTime does <strong>not</strong> collect, store, track, or share any personally identifiable information (such as your name, email address, location, device identifiers, or usage analytics). You do not need to create an account to use the app or its widget.
-      </p>
-
-      <h3>2. Internet Access & Schedule Data</h3>
-      <p>
-        To keep motorsport session times up to date, the app periodically fetches publicly available schedule data (<code>schedule.json</code>) over the internet. These requests contain only standard technical data required to deliver the file (such as your IP address, as handled by standard web hosting servers like GitHub Pages) and are not logged or used by the developer to identify you.
-      </p>
-
-      <h3>3. Local Storage & Preferences</h3>
-      <p>
-        Your selected sports and cached schedule data are stored locally on your device only, so the widget continues to work offline and loads quickly.
-      </p>
-
-      <h3>4. Optional Purchases & Subscriptions</h3>
-      <p>
-        If optional in-app purchases, tips, or subscriptions are offered in future versions, all payments are processed securely by <strong>Google Play Billing</strong>. Small Ideas Lab does not receive or store your payment card details or billing address.
-      </p>
-
-      <h3>5. External Links</h3>
-      <p>
-        The app may include optional links to third-party services (such as official broadcaster or VideoPass pages). If you tap an external link, you will leave GridTime and be subject to the privacy policy of that external website or service.
-      </p>
-
-      <h3>6. Third-Party SDKs & Ads</h3>
-      <p>
-        GridTime contains no third-party advertising networks, no analytics trackers, and no social media SDKs.
-      </p>
-
-      <h3>7. Children's Privacy</h3>
-      <p>
-        Because GridTime does not collect any personal information from any user, it does not knowingly collect data from children under 13.
-      </p>
-
-      <h3>8. Changes to This Policy</h3>
-      <p>
-        If the app's functionality changes in the future (for example, adding local session notifications or new motorsport series), this privacy policy will be updated accordingly. The latest version will always be available at this URL.
-      </p>
-
-      <h3>9. Unofficial Disclaimer</h3>
-      <p>
-        GridTime is an unofficial fan-made app and is not affiliated with, endorsed by, or sponsored by MotoGP, Dorna Sports S.L., Formula 1, WorldSBK, WRC, FIM EWC, or any associated teams, riders, or circuits. All trademarks belong to their respective owners.
-      </p>
-
-      <h3 id="contact">10. Contact</h3>
-      <p>
-        Questions or feedback? Contact Small Ideas Lab at
-        <a href="mailto:smallideaslab@proton.me">smallideaslab@proton.me</a>.
-      </p>
-    </section>
+    <p class="disclaimer">
+      Unofficial fan-made app. Not affiliated with MotoGP, Dorna Sports S.L., Formula 1, WorldSBK, WRC, or FIM EWC.
+    </p>
   </main>
 
   <footer>
-    <span>© 2026 Small Ideas Lab · GridTime (<code>nl.gridtime.app</code>)</span>
-    <span><a href="#privacy">Privacy Policy</a> · <a href="mailto:smallideaslab@proton.me">Contact</a></span>
+    <span>© 2026 Small Ideas Lab · GridTime</span>
+    <div class="footer-links">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="mailto:smallideaslab@proton.me">smallideaslab@proton.me</a>
+    </div>
   </footer>
 </body>
 </html>

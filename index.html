@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy – GridTime</title>
+  <title>GridTime – Minimalist Motorsport Widget by Small Ideas Lab</title>
   <style>
     :root {
       --bg: #f8fafc;
@@ -12,6 +12,7 @@
       --muted: #475569;
       --border: #e2e8f0;
       --accent: #f97316;
+      --accent-soft: #fff7ed;
     }
     @media (prefers-color-scheme: dark) {
       :root {
@@ -20,124 +21,306 @@
         --text: #f8fafc;
         --muted: #94a3b8;
         --border: #334155;
+        --accent-soft: #431407;
       }
     }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.65;
-      padding: 2rem 1rem;
     }
-    main {
-      max-width: 720px;
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: var(--card);
+    }
+    .nav {
+      max-width: 800px;
       margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .brand span { color: var(--accent); }
+    .nav-links {
+      display: flex;
+      gap: 1.25rem;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--accent); text-decoration: none; }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 3rem;
+    }
+
+    .hero {
+      padding: 1.5rem 0 2.5rem;
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .hero h1 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(2rem, 5vw, 2.75rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+    }
+    .hero p {
+      max-width: 580px;
+      margin: 0 auto 1.5rem;
+      font-size: 1.08rem;
+      color: var(--muted);
+    }
+    .cta-row {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.65rem 1.25rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: opacity 0.15s;
+    }
+    .btn:hover { opacity: 0.9; text-decoration: none; }
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .btn-secondary {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin: 1rem 0 2.5rem;
+    }
+    .feature {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.25rem;
+    }
+    .feature h3 {
+      margin: 0 0 0.35rem;
+      font-size: 1rem;
+    }
+    .feature p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 2rem;
+      margin-top: 2rem;
     }
-    h1 {
+    .card h2.section-title {
       margin-top: 0;
-      font-size: 1.85rem;
-      line-height: 1.2;
+      font-size: 1.5rem;
+      letter-spacing: -0.02em;
     }
-    h2 {
-      font-size: 1.2rem;
-      margin-top: 1.75rem;
-      margin-bottom: 0.5rem;
+    .card h3 {
+      font-size: 1.1rem;
+      margin-top: 1.5rem;
+      margin-bottom: 0.4rem;
       border-left: 3px solid var(--accent);
-      padding-left: 0.65rem;
+      padding-left: 0.6rem;
     }
-    p, li {
-      color: var(--muted);
-    }
+    .card p { color: var(--muted); margin-top: 0.4rem; }
     .meta {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: var(--muted);
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.25rem;
       padding-bottom: 1rem;
       border-bottom: 1px solid var(--border);
     }
-    footer {
-      margin-top: 2rem;
-      padding-top: 1rem;
-      border-top: 1px solid var(--border);
+    .sports-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+    .sport-pill {
+      padding: 0.25rem 0.7rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
       font-size: 0.85rem;
       color: var(--muted);
     }
-    a { color: var(--accent); }
+    .sport-pill.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    footer {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
   </style>
 </head>
 <body>
-  <main>
-    <h1>Privacy Policy for GridTime</h1>
-    <div class="meta">
-      <strong>Developer:</strong> Small Ideas Lab<br />
-      <strong>App package:</strong> <code>nl.gridtime.app</code><br />
-      <strong>Last updated:</strong> December 28, 2026
+  <header>
+    <div class="nav">
+      <a class="brand" href="#">Grid<span>Time</span></a>
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#contact">Contact</a>
+      </nav>
     </div>
+  </header>
 
-    <p>
-      This privacy policy explains how <strong>GridTime</strong> (“the app”) handles information when you install and use it on your Android device. GridTime is built by <strong>Small Ideas Lab</strong> with a privacy-first approach and collects no personal data.
-    </p>
+  <main class="container">
+    <section class="hero">
+      <div class="badge">Android Widget · v0.1.0</div>
+      <h1>Never miss a race session.</h1>
+      <p>
+        <strong>GridTime</strong> is a clean, minimalist home & lock screen widget app by <strong>Small Ideas Lab</strong> that puts upcoming motorsport session times right on your screen—automatically converted to your local time zone.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#features">See features</a>
+        <a class="btn btn-secondary" href="#privacy">Privacy Policy</a>
+      </div>
+      <div class="sports-list" style="justify-content: center; margin-top: 1.5rem;">
+        <span class="sport-pill active">MotoGP</span>
+        <span class="sport-pill">Formula 1 (planned)</span>
+        <span class="sport-pill">WorldSBK (planned)</span>
+        <span class="sport-pill">WRC (planned)</span>
+        <span class="sport-pill">FIM EWC (planned)</span>
+      </div>
+    </section>
 
-    <h2>1. Information We Collect</h2>
-    <p>
-      GridTime does <strong>not</strong> collect, store, track, or share any personally identifiable information (such as your name, email address, location, device identifiers, or usage analytics). You do not need to create an account to use the app or its widget.
-    </p>
+    <section id="features" class="grid">
+      <div class="feature">
+        <h3>Instant Overview</h3>
+        <p>See the next Practice, Qualifying, Sprint, or Race session directly on your home or lock screen.</p>
+      </div>
+      <div class="feature">
+        <h3>Local Time Zone</h3>
+        <p>All UTC schedule times are automatically converted to your device's local time.</p>
+      </div>
+      <div class="feature">
+        <h3>Privacy-First</h3>
+        <p>No accounts, no ads, no tracking, and zero personal data collected. Works offline with cached schedules.</p>
+      </div>
+    </section>
 
-    <h2>2. Internet Access & Schedule Data</h2>
-    <p>
-      To keep motorsport session times up to date, the app periodically fetches publicly available schedule data (<code>schedule.json</code>) over the internet. These requests contain only standard technical data required to deliver the file (such as your IP address, as handled by standard web hosting servers like GitHub Pages) and are not logged or used by the developer to identify you.
-    </p>
+    <section id="privacy" class="card">
+      <h2 class="section-title">Privacy Policy</h2>
+      <div class="meta">
+        <strong>Developer:</strong> Small Ideas Lab ·
+        <strong>Package:</strong> <code>nl.gridtime.app</code> ·
+        <strong>Last updated:</strong> December 28, 2026
+      </div>
 
-    <h2>3. Local Storage & Preferences</h2>
-    <p>
-      Your selected sports and cached schedule data are stored locally on your device only, so the widget continues to work offline and loads quickly.
-    </p>
+      <p>
+        This privacy policy explains how <strong>GridTime</strong> (“the app”) handles information when you install and use it on your Android device. GridTime is built by <strong>Small Ideas Lab</strong> with a privacy-first approach and collects no personal data.
+      </p>
 
-    <h2>4. Optional Purchases & Subscriptions</h2>
-    <p>
-      If optional in-app purchases, tips, or subscriptions are offered in future versions, all payments are processed securely by <strong>Google Play Billing</strong>. Small Ideas Lab does not receive or store your payment card details or billing address.
-    </p>
+      <h3>1. Information We Collect</h3>
+      <p>
+        GridTime does <strong>not</strong> collect, store, track, or share any personally identifiable information (such as your name, email address, location, device identifiers, or usage analytics). You do not need to create an account to use the app or its widget.
+      </p>
 
-    <h2>5. External Links</h2>
-    <p>
-      The app may include optional links to third-party services (such as official broadcaster or VideoPass pages). If you tap an external link, you will leave GridTime and be subject to the privacy policy of that external website or service.
-    </p>
+      <h3>2. Internet Access & Schedule Data</h3>
+      <p>
+        To keep motorsport session times up to date, the app periodically fetches publicly available schedule data (<code>schedule.json</code>) over the internet. These requests contain only standard technical data required to deliver the file (such as your IP address, as handled by standard web hosting servers like GitHub Pages) and are not logged or used by the developer to identify you.
+      </p>
 
-    <h2>6. Third-Party SDKs & Ads</h2>
-    <p>
-      GridTime contains no third-party advertising networks, no analytics trackers, and no social media SDKs.
-    </p>
+      <h3>3. Local Storage & Preferences</h3>
+      <p>
+        Your selected sports and cached schedule data are stored locally on your device only, so the widget continues to work offline and loads quickly.
+      </p>
 
-    <h2>7. Children's Privacy</h2>
-    <p>
-      Because GridTime does not collect any personal information from any user, it does not knowingly collect data from children under 13.
-    </p>
+      <h3>4. Optional Purchases & Subscriptions</h3>
+      <p>
+        If optional in-app purchases, tips, or subscriptions are offered in future versions, all payments are processed securely by <strong>Google Play Billing</strong>. Small Ideas Lab does not receive or store your payment card details or billing address.
+      </p>
 
-    <h2>8. Changes to This Policy</h2>
-    <p>
-      If the app's functionality changes in the future (for example, adding local session notifications or new motorsport series), this privacy policy will be updated accordingly. The latest version will always be available at this URL.
-    </p>
+      <h3>5. External Links</h3>
+      <p>
+        The app may include optional links to third-party services (such as official broadcaster or VideoPass pages). If you tap an external link, you will leave GridTime and be subject to the privacy policy of that external website or service.
+      </p>
 
-    <h2>9. Unofficial Disclaimer</h2>
-    <p>
-      GridTime is an unofficial fan-made app and is not affiliated with, endorsed by, or sponsored by MotoGP, Dorna Sports S.L., Formula 1, WorldSBK, WRC, FIM EWC, or any associated teams, riders, or circuits. All trademarks belong to their respective owners.
-    </p>
+      <h3>6. Third-Party SDKs & Ads</h3>
+      <p>
+        GridTime contains no third-party advertising networks, no analytics trackers, and no social media SDKs.
+      </p>
 
-    <h2>10. Contact</h2>
-    <p>
-      If you have any questions about this privacy policy, you can contact Small Ideas Lab at:
-      <a href="mailto:smallideaslab@proton.me">smallideaslab@proton.me</a>
-    </p>
+      <h3>7. Children's Privacy</h3>
+      <p>
+        Because GridTime does not collect any personal information from any user, it does not knowingly collect data from children under 13.
+      </p>
 
-    <footer>
-      © 2026 Small Ideas Lab · GridTime (<code>nl.gridtime.app</code>)
-    </footer>
+      <h3>8. Changes to This Policy</h3>
+      <p>
+        If the app's functionality changes in the future (for example, adding local session notifications or new motorsport series), this privacy policy will be updated accordingly. The latest version will always be available at this URL.
+      </p>
+
+      <h3>9. Unofficial Disclaimer</h3>
+      <p>
+        GridTime is an unofficial fan-made app and is not affiliated with, endorsed by, or sponsored by MotoGP, Dorna Sports S.L., Formula 1, WorldSBK, WRC, FIM EWC, or any associated teams, riders, or circuits. All trademarks belong to their respective owners.
+      </p>
+
+      <h3 id="contact">10. Contact</h3>
+      <p>
+        Questions or feedback? Contact Small Ideas Lab at
+        <a href="mailto:smallideaslab@proton.me">smallideaslab@proton.me</a>.
+      </p>
+    </section>
   </main>
+
+  <footer>
+    <span>© 2026 Small Ideas Lab · GridTime (<code>nl.gridtime.app</code>)</span>
+    <span><a href="#privacy">Privacy Policy</a> · <a href="mailto:smallideaslab@proton.me">Contact</a></span>
+  </footer>
 </body>
 </html>

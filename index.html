@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GridTime – Minimalist Motorsport Widget by Small Ideas Lab</title>
+  <title>GridTime – Minimalist MotoGP Widget by Small Ideas Lab</title>
   <style>
     :root {
       --bg: #f8fafc;
@@ -53,10 +53,20 @@
       gap: 1rem;
     }
     .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
       font-weight: 800;
       font-size: 1.15rem;
       letter-spacing: -0.02em;
       color: var(--text);
+    }
+    .brand:hover { text-decoration: none; }
+    .brand img {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      object-fit: cover;
     }
     .brand span { color: var(--accent); }
     .nav-links {
@@ -79,6 +89,14 @@
     .hero {
       padding: 1.5rem 0 2.5rem;
       text-align: center;
+    }
+    .hero-logo {
+      width: 180px;
+      max-width: 70%;
+      height: auto;
+      border-radius: 24px;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.2);
     }
     .badge {
       display: inline-block;
@@ -127,27 +145,6 @@
       background: var(--card);
       color: var(--text);
       border: 1px solid var(--border);
-    }
-
-    .sports-list {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-top: 2rem;
-    }
-    .sport-pill {
-      padding: 0.25rem 0.7rem;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      font-size: 0.85rem;
-      color: var(--muted);
-      background: var(--card);
-    }
-    .sport-pill.active {
-      border-color: var(--accent);
-      color: var(--accent);
-      font-weight: 600;
     }
 
     .grid {
@@ -201,7 +198,10 @@
 <body>
   <header>
     <div class="nav">
-      <a class="brand" href="index.html">Grid<span>Time</span></a>
+      <a class="brand" href="index.html">
+        <img src="logo.png" alt="GridTime logo" />
+        <div>Grid<span>Time</span></div>
+      </a>
       <nav class="nav-links">
         <a href="#features">Features</a>
         <a href="privacy.html">Privacy</a>
@@ -212,21 +212,16 @@
 
   <main>
     <section class="hero">
+      <img class="hero-logo" src="logo.png" alt="GridTime – a Small Idea by Small Ideas Lab" />
+      <br />
       <div class="badge">Android Widget · v0.1.0</div>
-      <h1>Never miss a race session.</h1>
+      <h1>Never miss a MotoGP session.</h1>
       <p>
-        <strong>GridTime</strong> is a clean, minimalist home & lock screen widget app by <strong>Small Ideas Lab</strong> that puts upcoming motorsport session times right on your screen—automatically converted to your local time zone.
+        <strong>GridTime</strong> is a clean, minimalist home & lock screen widget app by <strong>Small Ideas Lab</strong> that puts upcoming MotoGP session times right on your screen—automatically converted to your local time zone.
       </p>
       <div class="cta-row">
         <a class="btn btn-primary" href="#features">See features</a>
         <a class="btn btn-secondary" href="privacy.html">Privacy Policy</a>
-      </div>
-      <div class="sports-list">
-        <span class="sport-pill active">MotoGP</span>
-        <span class="sport-pill">Formula 1 (planned)</span>
-        <span class="sport-pill">WorldSBK (planned)</span>
-        <span class="sport-pill">WRC (planned)</span>
-        <span class="sport-pill">FIM EWC (planned)</span>
       </div>
     </section>
 
@@ -246,7 +241,7 @@
     </section>
 
     <p class="disclaimer">
-      Unofficial fan-made app. Not affiliated with MotoGP, Dorna Sports S.L., Formula 1, WorldSBK, WRC, or FIM EWC.
+      Unofficial fan-made app. Not affiliated with MotoGP or Dorna Sports S.L.
     </p>
   </main>
 

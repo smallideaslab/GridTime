@@ -129,7 +129,9 @@
       flex-wrap: wrap;
     }
     .btn {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
       padding: 0.65rem 1.25rem;
       border-radius: 10px;
       font-weight: 600;
@@ -145,6 +147,11 @@
       background: var(--card);
       color: var(--text);
       border: 1px solid var(--border);
+    }
+    .btn svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
     }
 
     .grid {
@@ -220,7 +227,15 @@
         <strong>GridTime</strong> is a clean, minimalist home & lock screen widget app by <strong>Small Ideas Lab</strong> that puts upcoming MotoGP session times right on your screen—automatically converted to your local time zone.
       </p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="#features">See features</a>
+        <a class="btn btn-primary" href="https://github.com/smallideaslab/GridTime/releases/download/V0.1.0/GridTime.v0.1.0.apk" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          Download APK (v0.1.0)
+        </a>
+        <a class="btn btn-secondary" href="#features">See features</a>
         <a class="btn btn-secondary" href="privacy.html">Privacy Policy</a>
       </div>
     </section>
